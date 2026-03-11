@@ -15,7 +15,25 @@ import java.util.Scanner;
 */
 
 public class CardHandler {
-    public static void MakeCards(List<Card> cards)
+	
+	public static void takeCard(List<Card> deck, List<Card> cards, List<Card> shuffledCards,Card topCard)
+	{
+		Card deckCard = deck.get(0);
+		
+		if (CheckCard(deckCard, topCard))
+		{
+			shuffledCards.add(0, deckCard);
+			deck.remove(deckCard);
+		}
+		else
+		{
+			cards.add(deckCard);
+			deck.remove(deckCard);
+		}
+		
+	}
+	
+	public static void MakeCards(List<Card> cards)
     {
         for (int i = 1; i <= 4; i++) // makes all the non +4 wild cards
         {
