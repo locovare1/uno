@@ -54,150 +54,157 @@ public class Computer {
                 usableCards.add(computerCards.get(i));
             }
         }
-        
-        int randNum = (int) (Math.random() * usableCards.size()); // from chatGPT
-        Card chosenCard = usableCards.get(randNum);
-        
-        String function = chosenCard.getFunction();
-        
-        System.out.println("Current player: " + currentPlayer);
-        
-        if (function.equals("CC"))
-        {
-            if (CheckCard(chosenCard, topCard))
-            {
-                int indexOfCard = computerCards.indexOf(chosenCard);
-                deck.add(0, chosenCard);
-                computerCards.remove(indexOfCard);
-                System.out.println("current player : " + currentPlayer);
-                System.out.println(currentPlayer + " put down " + chosenCard);
-                
-                
-                
-                String color = ChooseColor();
-                
-                if (color.equals("r"))
-                {
-                    chosenCard.alterColor("Red");
-                }
-                else if (color.equals("g"))
-                {
-                    chosenCard.alterColor("Green");
-                }
-                else if (color.equals("b"))
-                {
-                    chosenCard.alterColor("Blue");
-                }
-                else if (color.equals("y"))
-                {
-                    chosenCard.alterColor("Yellow");
-                }
-                System.out.println("Current Player" + currentPlayer);
-                System.out.println("Card color is now " + color + " and the current player is " + currentPlayer);
-                currentPlayer = nextPlayer;
-            }
-        }
-        else if (function.equals("CCD4"))
-        {
-            if (CheckCard(chosenCard, topCard))
-            {
-                int indexOfCard = computerCards.indexOf(chosenCard);
-                deck.add(0, chosenCard);
-                computerCards.remove(indexOfCard);
-                    
-                    
-                for (int i = 1; i <= 4; i++)
-                {
-                    otherCards.add(shuffledCards.get(0));
-                    shuffledCards.remove(shuffledCards.get(0));
-                }
-                System.out.println("current player : " + currentPlayer);
-                System.out.println(currentPlayer + " put down " + chosenCard);
-                    
-                currentPlayer = currentPlayer;
-                    
-                String color = ChooseColor();
-                    
-                if (color.equals("r"))
-                {
-                    chosenCard.alterColor("Red");
-                }
-                else if (color.equals("g"))
-                {
-                    chosenCard.alterColor("Green");
-                }
-                else if (color.equals("b"))
-                {
-                    chosenCard.alterColor("Blue");
-                }
-                else if (color.equals("y"))
-                {
-                    chosenCard.alterColor("Yellow");
-                }
-                    
-                System.out.println("Card color is now " + color + " and the current player is " + currentPlayer);
-            }
-        }
-        else if (function.equals("ST"))
-        {
-            if (CheckCard(chosenCard, topCard))
-            {
-                int indexOfCard = computerCards.indexOf(chosenCard);
-                deck.add(0, chosenCard);
-                computerCards.remove(indexOfCard);
-                    
-                System.out.println("current player : " + currentPlayer);
-                System.out.println(currentPlayer + " put down " + chosenCard);
-                    
-                currentPlayer = nextPlayer;
 
-            }
-        }
-        else if (function.equals("R"))
+        if (usableCards.length() == 0)
         {
-            if (CheckCard(chosenCard, topCard))
-            {
-                int indexOfCard = computerCards.indexOf(chosenCard);
-                deck.add(0, chosenCard);
-                computerCards.remove(indexOfCard);
-                System.out.println("current player : " + currentPlayer);
-                System.out.println(currentPlayer + " put down " + chosenCard);
-                currentPlayer = currentPlayer;
-            }
+            CardHandler.takeCard(deck, computerCards, shuffledCards, topCard);
         }
-        else if (function.equals("D2"))
+        else
         {
-            if (CheckCard(chosenCard, topCard))
+            int randNum = (int) (Math.random() * usableCards.size()); // from chatGPT
+            Card chosenCard = usableCards.get(randNum);
+            
+            String function = chosenCard.getFunction();
+            
+            System.out.println("Current player: " + currentPlayer);
+            
+            if (function.equals("CC"))
             {
-                int indexOfCard = computerCards.indexOf(chosenCard);
-                deck.add(0, chosenCard);
-                computerCards.remove(indexOfCard);
-                
-                for (int i = 1; i <= 2; i++)
+                if (CheckCard(chosenCard, topCard))
                 {
-                    otherCards.add(shuffledCards.get(0));
-                    shuffledCards.remove(shuffledCards.get(0));
+                    int indexOfCard = computerCards.indexOf(chosenCard);
+                    deck.add(0, chosenCard);
+                    computerCards.remove(indexOfCard);
+                    System.out.println("current player : " + currentPlayer);
+                    System.out.println(currentPlayer + " put down " + chosenCard);
+                    
+                    
+                    
+                    String color = ChooseColor();
+                    
+                    if (color.equals("r"))
+                    {
+                        chosenCard.alterColor("Red");
+                    }
+                    else if (color.equals("g"))
+                    {
+                        chosenCard.alterColor("Green");
+                    }
+                    else if (color.equals("b"))
+                    {
+                        chosenCard.alterColor("Blue");
+                    }
+                    else if (color.equals("y"))
+                    {
+                        chosenCard.alterColor("Yellow");
+                    }
+                    System.out.println("Current Player" + currentPlayer);
+                    System.out.println("Card color is now " + color + " and the current player is " + currentPlayer);
+                    currentPlayer = nextPlayer;
                 }
-                    
-                System.out.println("current player : " + currentPlayer);
-                    
-                System.out.println(currentPlayer + " put down " + chosenCard);
-                currentPlayer = currentPlayer;
             }
-        }
-        else if (function.equals("N"))
-        {
-            if (CheckCard(chosenCard, topCard))
+            else if (function.equals("CCD4"))
             {
-                int indexOfCard = computerCards.indexOf(chosenCard);
-                deck.add(0, chosenCard);
-                computerCards.remove(indexOfCard);
-                
-                System.out.println("current player : " + currentPlayer);
-                System.out.println(currentPlayer + " put down " + chosenCard);
-                currentPlayer = nextPlayer;
-
+                if (CheckCard(chosenCard, topCard))
+                {
+                    int indexOfCard = computerCards.indexOf(chosenCard);
+                    deck.add(0, chosenCard);
+                    computerCards.remove(indexOfCard);
+                        
+                        
+                    for (int i = 1; i <= 4; i++)
+                    {
+                        otherCards.add(shuffledCards.get(0));
+                        shuffledCards.remove(shuffledCards.get(0));
+                    }
+                    System.out.println("current player : " + currentPlayer);
+                    System.out.println(currentPlayer + " put down " + chosenCard);
+                        
+                    currentPlayer = currentPlayer;
+                        
+                    String color = ChooseColor();
+                        
+                    if (color.equals("r"))
+                    {
+                        chosenCard.alterColor("Red");
+                    }
+                    else if (color.equals("g"))
+                    {
+                        chosenCard.alterColor("Green");
+                    }
+                    else if (color.equals("b"))
+                    {
+                        chosenCard.alterColor("Blue");
+                    }
+                    else if (color.equals("y"))
+                    {
+                        chosenCard.alterColor("Yellow");
+                    }
+                        
+                    System.out.println("Card color is now " + color + " and the current player is " + currentPlayer);
+                }
             }
-        }
+            else if (function.equals("ST"))
+            {
+                if (CheckCard(chosenCard, topCard))
+                {
+                    int indexOfCard = computerCards.indexOf(chosenCard);
+                    deck.add(0, chosenCard);
+                    computerCards.remove(indexOfCard);
+                        
+                    System.out.println("current player : " + currentPlayer);
+                    System.out.println(currentPlayer + " put down " + chosenCard);
+                        
+                    currentPlayer = nextPlayer;
+
+                }
+            }
+            else if (function.equals("R"))
+            {
+                if (CheckCard(chosenCard, topCard))
+                {
+                    int indexOfCard = computerCards.indexOf(chosenCard);
+                    deck.add(0, chosenCard);
+                    computerCards.remove(indexOfCard);
+                    System.out.println("current player : " + currentPlayer);
+                    System.out.println(currentPlayer + " put down " + chosenCard);
+                    currentPlayer = currentPlayer;
+                }
+            }
+            else if (function.equals("D2"))
+            {
+                if (CheckCard(chosenCard, topCard))
+                {
+                    int indexOfCard = computerCards.indexOf(chosenCard);
+                    deck.add(0, chosenCard);
+                    computerCards.remove(indexOfCard);
+                    
+                    for (int i = 1; i <= 2; i++)
+                    {
+                        otherCards.add(shuffledCards.get(0));
+                        shuffledCards.remove(shuffledCards.get(0));
+                    }
+                        
+                    System.out.println("current player : " + currentPlayer);
+                        
+                    System.out.println(currentPlayer + " put down " + chosenCard);
+                    currentPlayer = currentPlayer;
+                }
+            }
+            else if (function.equals("N"))
+            {
+                if (CheckCard(chosenCard, topCard))
+                {
+                    int indexOfCard = computerCards.indexOf(chosenCard);
+                    deck.add(0, chosenCard);
+                    computerCards.remove(indexOfCard);
+                    
+                    System.out.println("current player : " + currentPlayer);
+                    System.out.println(currentPlayer + " put down " + chosenCard);
+                    currentPlayer = nextPlayer;
+
+                }
+            }
+        }   
     }
 }
